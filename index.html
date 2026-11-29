@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ทายเพลง Three Man Down</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <strong>ทายเพลง Three Man Down</strong>
+      <small>เว็บแฟนเมดไม่เป็นทางการ · ข้อมูลจำลอง</small>
+    </header>
+
+    <!-- 1. หน้าแรก -->
+    <section class="screen" id="screen-home">
+      <div class="hero" aria-hidden="true">♫</div>
+      <h1 tabindex="-1">ฟังสั้น ๆ<br>แล้วทายให้ถูก</h1>
+      <p class="muted">เล่นได้เลย ไม่ต้องสมัครสมาชิก</p>
+      <button class="btn primary" data-go="mode">เริ่มเล่น</button>
+    </section>
+
+    <!-- 2. เลือกโหมด -->
+    <section class="screen" id="screen-mode" hidden>
+      <h2 tabindex="-1">เลือกโหมด</h2>
+      <button class="option" data-mode="intro"><b>🎸 Intro Quiz</b><span>ทายจากช่วงต้นเพลง</span></button>
+      <button class="option" data-mode="random"><b>🎲 Random Clip</b><span>ทายจากท่อนสุ่มกลางเพลง</span></button>
+      <button class="btn link" data-go="home">← กลับ</button>
+    </section>
+
+    <!-- 3. เลือกวิธีตอบและจำนวนข้อ -->
+    <section class="screen" id="screen-setup" hidden>
+      <h2 tabindex="-1">ตั้งค่าเกม</h2>
+      <fieldset>
+        <legend>วิธีตอบ</legend>
+        <div class="chips two">
+          <label><input type="radio" name="answer" value="choice" checked><span>เลือก 4 ตัวเลือก</span></label>
+          <label><input type="radio" name="answer" value="type"><span>พิมพ์ชื่อเพลง</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>จำนวนข้อ</legend>
+        <div class="chips" id="count-list"></div>
+      </fieldset>
+      <button class="btn primary" id="btn-start">เริ่มเกม</button>
+      <button class="btn link" data-go="mode">← กลับ</button>
+    </section>
+
+    <!-- 4. เล่นเกม -->
+    <section class="screen" id="screen-play" hidden>
+      <div class="status"><span id="progress-text"></span><span id="score-text"></span></div>
+      <h2 class="mode-label" id="mode-label" tabindex="-1"></h2>
+      <div class="card">
+        <div class="note" aria-hidden="true">♫</div>
+        <p id="card-text" aria-live="polite"></p>
+        <div class="bar"><i id="bar-fill"></i></div>
+      </div>
+      <button class="btn primary" id="btn-listen"></button>
+      <p class="demo" id="demo-answer"></p>
+      <div id="choices" class="choices"></div>
+      <form id="type-form" autocomplete="off">
+        <input id="type-input" type="text" placeholder="พิมพ์ชื่อเพลง" aria-label="ชื่อเพลง" enterkeyhint="send">
+        <button class="btn dark" id="btn-submit" type="submit">ส่งคำตอบ</button>
+      </form>
+      <button class="btn link" id="btn-quit">ออกจากเกม</button>
+    </section>
+
+    <!-- 5. เฉลย -->
+    <section class="screen" id="screen-reveal" hidden>
+      <div class="result" id="result-box">
+        <div id="result-icon" aria-hidden="true"></div>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p class="muted">เพลงที่ถูกต้องคือ</p>
+        <p class="song" id="result-song"></p>
+        <p class="muted" id="result-yours"></p>
+      </div>
+      <p class="center" id="reveal-score"></p>
+      <button class="btn primary" id="btn-next"></button>
+    </section>
+
+    <!-- 6. สรุปคะแนน -->
+    <section class="screen" id="screen-summary" hidden>
+      <h2 tabindex="-1">สรุปคะแนน</h2>
+      <p class="big" id="final-score"></p>
+      <p class="center muted" id="final-message"></p>
+      <ol class="history" id="history"></ol>
+      <button class="btn primary" id="btn-again">เล่นอีกครั้ง</button>
+      <button class="btn link" data-go="home">กลับหน้าแรก</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
